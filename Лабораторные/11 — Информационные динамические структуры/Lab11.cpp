@@ -9,7 +9,6 @@ struct Node
     Node* next;
 };
 
-// 1. Создание списка
 Node* makeList(int n)
 {
     Node* first = nullptr;
@@ -37,7 +36,6 @@ Node* makeList(int n)
     return first;
 }
 
-// 2. Печать списка
 void printList(Node* first)
 {
     if (first == nullptr)
@@ -55,15 +53,8 @@ void printList(Node* first)
     cout << endl;
 }
 
-// 3. Удаление элемента с заданным номером (нумерация с 1)
 Node* deleteByNum(Node* first, int pos)
 {
-    if (first == nullptr || pos < 1)
-    {
-        cout << "Невозможно удалить элемент" << endl;
-        return first;
-    }
-
     if (pos == 1)
     {
         Node* temp = first;
@@ -73,15 +64,9 @@ Node* deleteByNum(Node* first, int pos)
     }
 
     Node* p = first;
-    for (int i = 1; i < pos - 1 && p->next != nullptr; i++)
+    for (int i = 1; i < pos - 1; i++)
     {
         p = p->next;
-    }
-
-    if (p->next == nullptr)
-    {
-        cout << "Элемента с таким номером нет" << endl;
-        return first;
     }
 
     Node* temp = p->next;
@@ -91,31 +76,8 @@ Node* deleteByNum(Node* first, int pos)
     return first;
 }
 
-// 4. Добавление K элементов, начиная с заданного номера (нумерация с 1)
 Node* addKElements(Node* first, int pos, int k)
 {
-    if (pos < 1 || k <= 0)
-    {
-        cout << "Некорректные параметры добавления" << endl;
-        return first;
-    }
-
-    Node* prev = nullptr;
-    if (pos > 1)
-    {
-        prev = first;
-        for (int i = 1; i < pos - 1 && prev != nullptr; i++)
-        {
-            prev = prev->next;
-        }
-
-        if (prev == nullptr)
-        {
-            cout << "Некорректный номер позиции" << endl;
-            return first;
-        }
-    }
-
     Node* newFirst = nullptr;
     Node* newLast = nullptr;
 
@@ -145,6 +107,12 @@ Node* addKElements(Node* first, int pos, int k)
     }
     else
     {
+        Node* prev = first;
+        for (int i = 1; i < pos - 1; i++)
+        {
+            prev = prev->next;
+        }
+
         newLast->next = prev->next;
         prev->next = newFirst;
     }
@@ -152,27 +120,18 @@ Node* addKElements(Node* first, int pos, int k)
     return first;
 }
 
-// 5. Запись списка в файл
 void saveToFile(Node* first, const char* fileName)
 {
     ofstream f(fileName);
-    if (!f)
-    {
-        cout << "Ошибка открытия файла для записи" << endl;
-        return;
-    }
-
     Node* p = first;
     while (p != nullptr)
     {
         f << p->key << " ";
         p = p->next;
     }
-
     f.close();
 }
 
-// 6. Уничтожение списка
 Node* deleteList(Node* first)
 {
     while (first != nullptr)
@@ -181,20 +140,12 @@ Node* deleteList(Node* first)
         first = first->next;
         delete temp;
     }
-
     return nullptr;
 }
 
-// 7. Восстановление списка из файла
 Node* loadFromFile(const char* fileName)
 {
     ifstream f(fileName);
-    if (!f)
-    {
-        cout << "Ошибка открытия файла для чтения" << endl;
-        return nullptr;
-    }
-
     Node* first = nullptr;
     Node* last = nullptr;
     int x;
@@ -256,6 +207,5 @@ int main()
     printList(list);
 
     list = deleteList(list);
-
     return 0;
 }
