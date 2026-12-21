@@ -25,7 +25,7 @@ void initQueue(Queue& q)
 
 void push(Queue& q, int val)
 {
-    Node* p = new Node;
+    Node* p = new Node{};
     p->key = val;
     p->next = nullptr;
 
@@ -67,7 +67,7 @@ bool pop(Queue& q, int& val)
 void makeQueue(Queue& q, int n)
 {
     initQueue(q);
-    int x;
+    int x = 0;
 
     for (int i = 1; i <= n; i++)
     {
@@ -97,7 +97,7 @@ void printQueue(const Queue& q)
 void deleteByNum(Queue& q, int pos)
 {
     int n = q.size;
-    int x;
+    int x = 0;
 
     for (int i = 1; i <= n; i++)
     {
@@ -112,7 +112,7 @@ void deleteByNum(Queue& q, int pos)
 void addKElements(Queue& q, int pos, int k)
 {
     int n = q.size;
-    int x;
+    int x = 0;
 
     for (int i = 1; i < pos; i++)
     {
@@ -148,7 +148,7 @@ void saveToFile(const Queue& q, const char* fileName)
 
 void deleteQueue(Queue& q)
 {
-    int x;
+    int x = 0;
     while (pop(q, x))
     {
     }
@@ -158,7 +158,7 @@ void loadFromFile(Queue& q, const char* fileName)
 {
     initQueue(q);
     ifstream f(fileName);
-    int x;
+    int x = 0;
 
     while (f >> x)
     {
@@ -168,41 +168,173 @@ void loadFromFile(Queue& q, const char* fileName)
     f.close();
 }
 
+int sizeOf(const Node* first)
+{
+    int n = 0;
+    for (const Node* p = first; p != nullptr; p = p->next)
+        ++n;
+    return n;
+}
+
+int findPosition(const Node* first, int value)
+{
+    int pos = 1;
+    for (const Node* p = first; p != nullptr; p = p->next, ++pos)
+    {
+        if (p->key == value)
+            return pos;
+    }
+    return 0;
+}
+
+bool insertOne(Queue& q, int pos, int value)
+{
+    int n = q.size;
+    if (pos < 1 || pos - 1 > n)
+        return false;
+
+    int x = 0;
+    for (int i = 1; i < pos; ++i)
+    {
+        pop(q, x);
+        push(q, x);
+    }
+    push(q, value);
+    for (int i = pos; i <= n; ++i)
+    {
+        pop(q, x);
+        push(q, x);
+    }
+    return true;
+}
+
+bool deleteKElements(Queue& q, int pos, int k)
+{
+    int n = q.size;
+    if (pos < 1 || pos > n || k < 1 || k > n - pos + 1)
+        return false;
+
+    for (int i = 0; i < k; ++i)
+        deleteByNum(q, pos);
+    return true;
+}
+
+void sortByInsertion(Node* first)
+{
+    if (first == nullptr)
+        return;
+
+    for (Node* current = first->next; current != nullptr; current = current->next)
+    {
+        int value = current->key;
+        Node* p = first;
+        while (p != current && p->key <= value)
+            p = p->next;
+
+        // Сдвигаем ключи отсортированной части вправо.
+        while (p != current)
+        {
+            int nextValue = p->key;
+            p->key = value;
+            value = nextValue;
+            p = p->next;
+        }
+        current->key = value;
+    }
+}
+
 int main()
 {
+    int n;
+    cout << "Введите количество элементов: ";
+    if (!(cin >> n) || n < 0)
+        return 1;
+
     Queue q;
-    int n, pos, k;
-
-    cout << "Введите количество элементов очереди: ";
-    cin >> n;
-
     makeQueue(q, n);
-    cout << "Исходная очередь: ";
+    if (!cin)
+    {
+        deleteQueue(q);
+        return 1;
+    }
+    cout << "Исходная структура: ";
     printQueue(q);
 
-    cout << "Введите номер элемента для удаления: ";
-    cin >> pos;
-    deleteByNum(q, pos);
-    cout << "Очередь после удаления: ";
-    printQueue(q);
+    int command;
+    int value, pos, k;
+    while (true)
+    {
+        cout << "\n1 — в начало, 2 — в конец, 3 — по позиции\n"
+             << "4 — перед значением, 5 — после значения\n"
+             << "6 — добавить K, 7 — удалить K, 8 — сортировать вставками\n"
+             << "9 — сохранить, очистить и восстановить, 0 — удалить и выйти\n";
+        if (!(cin >> command) || command == 0)
+            break;
 
-    cout << "Введите номер позиции для добавления: ";
-    cin >> pos;
-    cout << "Введите количество добавляемых элементов K: ";
-    cin >> k;
-    addKElements(q, pos, k);
-    cout << "Очередь после добавления: ";
-    printQueue(q);
+        bool ok = true;
+        switch (command)
+        {
+        case 1:
+        case 2:
+        case 3:
+            pos = command == 1 ? 1 : sizeOf(q.front) + 1;
+            if (command == 3)
+            {
+                cout << "Введите позицию: ";
+                cin >> pos;
+            }
+            cout << "Введите новый элемент: ";
+            if (!(cin >> value))
+                break;
+            ok = insertOne(q, pos, value);
+            break;
+        case 4:
+        case 5:
+            cout << "Введите значение для поиска и новый элемент: ";
+            if (!(cin >> pos >> value))
+                break;
+            pos = findPosition(q.front, pos);
+            ok = pos != 0 && insertOne(q, pos + (command == 5), value);
+            break;
+        case 6:
+            cout << "Введите позицию и количество элементов: ";
+            if (!(cin >> pos >> k))
+                break;
+            ok = pos >= 1 && pos - 1 <= sizeOf(q.front) && k > 0;
+            if (ok)
+                addKElements(q, pos, k);
+            break;
+        case 7:
+            cout << "Введите позицию и количество элементов: ";
+            if (!(cin >> pos >> k))
+                break;
+            ok = deleteKElements(q, pos, k);
+            break;
+        case 8:
+            sortByInsertion(q.front);
+            break;
+        case 9:
+            saveToFile(q, "queue.txt");
+            deleteQueue(q);
+            cout << "После очистки: ";
+            printQueue(q);
+            loadFromFile(q, "queue.txt");
+            break;
+        default:
+            ok = false;
+            break;
+        }
 
-    saveToFile(q, "queue.txt");
+        if (!cin)
+            break;
+        if (!ok)
+            cout << "Операцию выполнить нельзя" << endl;
+        cout << "Результат: ";
+        printQueue(q);
+    }
+
     deleteQueue(q);
-    cout << "После записи в файл и уничтожения: ";
+    cout << "После удаления: ";
     printQueue(q);
-
-    loadFromFile(q, "queue.txt");
-    cout << "Восстановленная из файла очередь: ";
-    printQueue(q);
-
-    deleteQueue(q);
     return 0;
 }
