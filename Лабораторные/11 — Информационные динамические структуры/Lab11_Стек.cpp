@@ -219,6 +219,80 @@ void sortByInsertion(Node* first)
     }
 }
 
+void demonstrate(Node*& first)
+{
+    int value, pos, key, k;
+
+    cout << "Введите элемент для вставки в начало: ";
+    if (!(cin >> value))
+        return;
+    insertOne(first, 1, value);
+    cout << "После вставки в начало: ";
+    printStack(first);
+
+    cout << "Введите элемент для вставки в конец: ";
+    if (!(cin >> value))
+        return;
+    insertOne(first, sizeOf(first) + 1, value);
+    cout << "После вставки в конец: ";
+    printStack(first);
+
+    cout << "Введите позицию и новый элемент: ";
+    if (!(cin >> pos >> value))
+        return;
+    insertOne(first, pos, value);
+    cout << "После вставки по позиции: ";
+    printStack(first);
+
+    cout << "Введите искомое значение и новый элемент для вставки до него: ";
+    if (!(cin >> key >> value))
+        return;
+    pos = findPosition(first, key);
+    if (pos != 0)
+        insertOne(first, pos, value);
+    else
+        cout << "Элемент не найден" << endl;
+    cout << "После вставки до элемента: ";
+    printStack(first);
+
+    cout << "Введите искомое значение и новый элемент для вставки после него: ";
+    if (!(cin >> key >> value))
+        return;
+    pos = findPosition(first, key);
+    if (pos != 0)
+        insertOne(first, pos + 1, value);
+    else
+        cout << "Элемент не найден" << endl;
+    cout << "После вставки после элемента: ";
+    printStack(first);
+
+    cout << "Введите позицию и количество добавляемых элементов: ";
+    if (!(cin >> pos >> k))
+        return;
+    addKElements(first, pos, k);
+    cout << "После вставки K элементов: ";
+    printStack(first);
+
+    cout << "Введите позицию и количество удаляемых элементов: ";
+    if (!(cin >> pos >> k))
+        return;
+    deleteKElements(first, pos, k);
+    cout << "После удаления K элементов: ";
+    printStack(first);
+
+    sortByInsertion(first);
+    cout << "После сортировки вставками: ";
+    printStack(first);
+
+    saveToFile(first, "stack.txt");
+    deleteStack(first);
+    cout << "После очистки: ";
+    printStack(first);
+    first = loadFromFile("stack.txt");
+    cout << "После восстановления: ";
+    printStack(first);
+}
+
 int main()
 {
     int n;
@@ -230,79 +304,7 @@ int main()
     cout << "Исходная структура: ";
     printStack(first);
 
-    int command;
-    int value, pos, k;
-    while (true)
-    {
-        cout << "\n1 — в начало, 2 — в конец, 3 — по позиции\n"
-             << "4 — перед значением, 5 — после значения\n"
-             << "6 — добавить K, 7 — удалить K, 8 — сортировать вставками\n"
-             << "9 — сохранить, очистить и восстановить, 0 — удалить и выйти\n";
-        if (!(cin >> command) || command == 0)
-            break;
-
-        bool ok = true;
-        switch (command)
-        {
-        case 1:
-        case 2:
-        case 3:
-            pos = command == 1 ? 1 : sizeOf(first) + 1;
-            if (command == 3)
-            {
-                cout << "Введите позицию: ";
-                cin >> pos;
-            }
-            cout << "Введите новый элемент: ";
-            if (!(cin >> value))
-                break;
-            insertOne(first, pos, value);
-            break;
-        case 4:
-        case 5:
-            cout << "Введите значение для поиска и новый элемент: ";
-            if (!(cin >> pos >> value))
-                break;
-            pos = findPosition(first, pos);
-            ok = pos != 0;
-            if (ok)
-                insertOne(first, pos + (command == 5), value);
-            break;
-        case 6:
-            cout << "Введите позицию и количество элементов: ";
-            if (!(cin >> pos >> k))
-                break;
-            addKElements(first, pos, k);
-            break;
-        case 7:
-            cout << "Введите позицию и количество элементов: ";
-            if (!(cin >> pos >> k))
-                break;
-            deleteKElements(first, pos, k);
-            break;
-        case 8:
-            sortByInsertion(first);
-            break;
-        case 9:
-            saveToFile(first, "stack.txt");
-            deleteStack(first);
-            cout << "После очистки: ";
-            printStack(first);
-            first = loadFromFile("stack.txt");
-            break;
-        default:
-            ok = false;
-            break;
-        }
-
-        if (!cin)
-            break;
-        if (!ok)
-            cout << "Операцию выполнить нельзя" << endl;
-        cout << "Результат: ";
-        printStack(first);
-    }
-
+    demonstrate(first);
     deleteStack(first);
     cout << "После удаления: ";
     printStack(first);

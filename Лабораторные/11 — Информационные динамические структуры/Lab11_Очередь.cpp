@@ -171,14 +171,6 @@ void loadFromFile(Queue& q, const char* fileName)
     f.close();
 }
 
-int sizeOf(const Node* first)
-{
-    int n = 0;
-    for (const Node* p = first; p != nullptr; p = p->next)
-        ++n;
-    return n;
-}
-
 int findPosition(const Node* first, int value)
 {
     int pos = 1;
@@ -237,6 +229,80 @@ void sortByInsertion(Node* first)
     }
 }
 
+void demonstrate(Queue& q)
+{
+    int value, pos, key, k;
+
+    cout << "Введите элемент для вставки в начало: ";
+    if (!(cin >> value))
+        return;
+    insertOne(q, 1, value);
+    cout << "После вставки в начало: ";
+    printQueue(q);
+
+    cout << "Введите элемент для вставки в конец: ";
+    if (!(cin >> value))
+        return;
+    insertOne(q, q.size + 1, value);
+    cout << "После вставки в конец: ";
+    printQueue(q);
+
+    cout << "Введите позицию и новый элемент: ";
+    if (!(cin >> pos >> value))
+        return;
+    insertOne(q, pos, value);
+    cout << "После вставки по позиции: ";
+    printQueue(q);
+
+    cout << "Введите искомое значение и новый элемент для вставки до него: ";
+    if (!(cin >> key >> value))
+        return;
+    pos = findPosition(q.front, key);
+    if (pos != 0)
+        insertOne(q, pos, value);
+    else
+        cout << "Элемент не найден" << endl;
+    cout << "После вставки до элемента: ";
+    printQueue(q);
+
+    cout << "Введите искомое значение и новый элемент для вставки после него: ";
+    if (!(cin >> key >> value))
+        return;
+    pos = findPosition(q.front, key);
+    if (pos != 0)
+        insertOne(q, pos + 1, value);
+    else
+        cout << "Элемент не найден" << endl;
+    cout << "После вставки после элемента: ";
+    printQueue(q);
+
+    cout << "Введите позицию и количество добавляемых элементов: ";
+    if (!(cin >> pos >> k))
+        return;
+    addKElements(q, pos, k);
+    cout << "После вставки K элементов: ";
+    printQueue(q);
+
+    cout << "Введите позицию и количество удаляемых элементов: ";
+    if (!(cin >> pos >> k))
+        return;
+    deleteKElements(q, pos, k);
+    cout << "После удаления K элементов: ";
+    printQueue(q);
+
+    sortByInsertion(q.front);
+    cout << "После сортировки вставками: ";
+    printQueue(q);
+
+    saveToFile(q, "queue.txt");
+    deleteQueue(q);
+    cout << "После очистки: ";
+    printQueue(q);
+    loadFromFile(q, "queue.txt");
+    cout << "После восстановления: ";
+    printQueue(q);
+}
+
 int main()
 {
     int n;
@@ -249,79 +315,7 @@ int main()
     cout << "Исходная структура: ";
     printQueue(q);
 
-    int command;
-    int value, pos, k;
-    while (true)
-    {
-        cout << "\n1 — в начало, 2 — в конец, 3 — по позиции\n"
-             << "4 — перед значением, 5 — после значения\n"
-             << "6 — добавить K, 7 — удалить K, 8 — сортировать вставками\n"
-             << "9 — сохранить, очистить и восстановить, 0 — удалить и выйти\n";
-        if (!(cin >> command) || command == 0)
-            break;
-
-        bool ok = true;
-        switch (command)
-        {
-        case 1:
-        case 2:
-        case 3:
-            pos = command == 1 ? 1 : sizeOf(q.front) + 1;
-            if (command == 3)
-            {
-                cout << "Введите позицию: ";
-                cin >> pos;
-            }
-            cout << "Введите новый элемент: ";
-            if (!(cin >> value))
-                break;
-            insertOne(q, pos, value);
-            break;
-        case 4:
-        case 5:
-            cout << "Введите значение для поиска и новый элемент: ";
-            if (!(cin >> pos >> value))
-                break;
-            pos = findPosition(q.front, pos);
-            ok = pos != 0;
-            if (ok)
-                insertOne(q, pos + (command == 5), value);
-            break;
-        case 6:
-            cout << "Введите позицию и количество элементов: ";
-            if (!(cin >> pos >> k))
-                break;
-            addKElements(q, pos, k);
-            break;
-        case 7:
-            cout << "Введите позицию и количество элементов: ";
-            if (!(cin >> pos >> k))
-                break;
-            deleteKElements(q, pos, k);
-            break;
-        case 8:
-            sortByInsertion(q.front);
-            break;
-        case 9:
-            saveToFile(q, "queue.txt");
-            deleteQueue(q);
-            cout << "После очистки: ";
-            printQueue(q);
-            loadFromFile(q, "queue.txt");
-            break;
-        default:
-            ok = false;
-            break;
-        }
-
-        if (!cin)
-            break;
-        if (!ok)
-            cout << "Операцию выполнить нельзя" << endl;
-        cout << "Результат: ";
-        printQueue(q);
-    }
-
+    demonstrate(q);
     deleteQueue(q);
     cout << "После удаления: ";
     printQueue(q);
