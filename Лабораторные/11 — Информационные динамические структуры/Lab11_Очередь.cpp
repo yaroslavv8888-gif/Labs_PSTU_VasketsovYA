@@ -205,8 +205,13 @@ void deleteKElements(Queue& q, int pos, int k)
         deleteByNum(q, pos);
 }
 
-void sortByInsertion(Node* first)
+void sortByInsertion(const Queue& q)
 {
+    Node* first = q.front;
+    cout << "До сортировки: ";
+    printQueue(q);
+
+    int step = 0;
     if (first == nullptr)
         return;
 
@@ -226,6 +231,8 @@ void sortByInsertion(Node* first)
             p = p->next;
         }
         current->key = value;
+        cout << "Шаг " << ++step << ": ";
+        printQueue(q);
     }
 }
 
@@ -290,7 +297,7 @@ void demonstrate(Queue& q)
     cout << "После удаления K элементов: ";
     printQueue(q);
 
-    sortByInsertion(q.front);
+    sortByInsertion(q);
     cout << "После сортировки вставками: ";
     printQueue(q);
 

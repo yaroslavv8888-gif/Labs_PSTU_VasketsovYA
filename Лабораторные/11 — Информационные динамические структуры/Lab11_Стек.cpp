@@ -197,6 +197,10 @@ void deleteKElements(Node*& first, int pos, int k)
 
 void sortByInsertion(Node* first)
 {
+    cout << "До сортировки: ";
+    printStack(first);
+
+    int step = 0;
     if (first == nullptr)
         return;
 
@@ -216,6 +220,8 @@ void sortByInsertion(Node* first)
             p = p->next;
         }
         current->key = value;
+        cout << "Шаг " << ++step << ": ";
+        printStack(first);
     }
 }
 
