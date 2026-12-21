@@ -54,11 +54,14 @@ void printStack(Node* top)
         return;
     }
 
+    cout << "Вершина -> ";
     Node* p = top;
     while (p != nullptr)
     {
-        cout << p->key << " ";
+        cout << '[' << p->key << ']';
         p = p->next;
+        if (p != nullptr)
+            cout << " -> ";
     }
     cout << endl;
 }
@@ -172,12 +175,8 @@ int findPosition(const Node* first, int value)
     return 0;
 }
 
-bool insertOne(Node*& first, int pos, int value)
+void insertOne(Node*& first, int pos, int value)
 {
-    int n = sizeOf(first);
-    if (pos < 1 || pos - 1 > n)
-        return false;
-
     Node* temp = nullptr;
     int x = 0;
     for (int i = 1; i < pos; ++i)
@@ -188,18 +187,12 @@ bool insertOne(Node*& first, int pos, int value)
     push(first, value);
     while (pop(temp, x))
         push(first, x);
-    return true;
 }
 
-bool deleteKElements(Node*& first, int pos, int k)
+void deleteKElements(Node*& first, int pos, int k)
 {
-    int n = sizeOf(first);
-    if (pos < 1 || pos > n || k < 1 || k > n - pos + 1)
-        return false;
-
     for (int i = 0; i < k; ++i)
         deleteByNum(first, pos);
-    return true;
 }
 
 void sortByInsertion(Node* first)
@@ -230,15 +223,10 @@ int main()
 {
     int n;
     cout << "Введите количество элементов: ";
-    if (!(cin >> n) || n < 0)
+    if (!(cin >> n))
         return 1;
 
     Node* first = makeStack(n);
-    if (!cin)
-    {
-        deleteStack(first);
-        return 1;
-    }
     cout << "Исходная структура: ";
     printStack(first);
 
@@ -268,7 +256,7 @@ int main()
             cout << "Введите новый элемент: ";
             if (!(cin >> value))
                 break;
-            ok = insertOne(first, pos, value);
+            insertOne(first, pos, value);
             break;
         case 4:
         case 5:
@@ -276,21 +264,21 @@ int main()
             if (!(cin >> pos >> value))
                 break;
             pos = findPosition(first, pos);
-            ok = pos != 0 && insertOne(first, pos + (command == 5), value);
+            ok = pos != 0;
+            if (ok)
+                insertOne(first, pos + (command == 5), value);
             break;
         case 6:
             cout << "Введите позицию и количество элементов: ";
             if (!(cin >> pos >> k))
                 break;
-            ok = pos >= 1 && pos - 1 <= sizeOf(first) && k > 0;
-            if (ok)
-                addKElements(first, pos, k);
+            addKElements(first, pos, k);
             break;
         case 7:
             cout << "Введите позицию и количество элементов: ";
             if (!(cin >> pos >> k))
                 break;
-            ok = deleteKElements(first, pos, k);
+            deleteKElements(first, pos, k);
             break;
         case 8:
             sortByInsertion(first);
