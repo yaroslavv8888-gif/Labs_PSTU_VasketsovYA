@@ -9,16 +9,21 @@ double F(double x) {
     return 0.25 * x * x * x + x - 1.2502;
 }
 
-// Параметры подобраны для данного F на [0, 2].
-double iterate(double (*f)(double), double x, double eps) {
-    constexpr double lambda = -0.4;
-    constexpr double q = 0.6;
-    if (!f || !(x >= 0 && x <= 2) || !(eps > 0) || !isfinite(eps))
+// Приведение 0.25*x^3 + x - 1.2502 = 0 к виду x = phi(x) без параметра lambda:
+// x * (0.25 * x^2 + 1) = 1.2502  =>  x = 1.2502 / (0.25 * x^2 + 1).
+double phi(double x) {
+    return 1.2502 / (0.25 * x * x + 1.0);
+}
+
+// На [0, 2] выполнено max |phi'(x)| <= 0.4061 < 0.41 < 1.
+double iterate(double (*g)(double), double x, double eps) {
+    constexpr double q = 0.41;
+    if (!g || !(x >= 0 && x <= 2) || !(eps > 0) || !isfinite(eps))
         throw invalid_argument("Проверьте функцию, x0 и точность.");
 
     cout << " n       x(n-1)           x(n)         |шаг|       оценка ошибки\n";
     for (int n = 1; n <= 100; ++n) {
-        double next = x + lambda * f(x);
+        double next = g(x);
         if (!(next >= 0 && next <= 2))
             throw runtime_error("Выход за границы отрезка.");
         double step = abs(next - x);
@@ -104,7 +109,7 @@ int main() {
          << "Вариант 4. 0.25*x^3 + x - 1.2502 = 0, [0, 2], eps = 1e-6\n";
     try {
         cout << "1. Простые итерации\n";
-        report(iterate(&F, 0, eps));
+        report(iterate(&phi, 0, eps));
         cout << "2. Метод Ньютона\n";
         report(newton(&F, &derivative, 2, eps));
         cout << "3. Метод половинного деления\n";
