@@ -10,6 +10,7 @@ struct Node
     Node* next;
 };
 
+// Создаёт двусвязный список из n введённых чисел и возвращает указатель на первый узел.
 Node* makeList(int n)
 {
     Node* first = nullptr;
@@ -38,6 +39,7 @@ Node* makeList(int n)
     return first;
 }
 
+// Выводит элементы списка от первого узла до последнего.
 void printList(Node* first)
 {
     if (first == nullptr)
@@ -57,6 +59,7 @@ void printList(Node* first)
     cout << endl;
 }
 
+// Удаляет узел с номером pos и обновляет ссылки prev и next у соседей.
 Node* deleteByNum(Node* first, int pos)
 {
     Node* p = first;
@@ -83,6 +86,7 @@ Node* deleteByNum(Node* first, int pos)
     return first;
 }
 
+// Вставляет в двусвязный список k чисел в порядке ввода, начиная с позиции pos.
 Node* addKElements(Node* first, int pos, int k)
 {
     Node* newFirst = nullptr;
@@ -139,6 +143,7 @@ Node* addKElements(Node* first, int pos, int k)
     return first;
 }
 
+// Записывает элементы списка в файл от начала до конца.
 void saveToFile(Node* first, const char* fileName)
 {
     ofstream f(fileName);
@@ -151,6 +156,7 @@ void saveToFile(Node* first, const char* fileName)
     f.close();
 }
 
+// Освобождает память всех узлов списка и возвращает nullptr.
 Node* deleteList(Node* first)
 {
     while (first != nullptr)
@@ -162,6 +168,7 @@ Node* deleteList(Node* first)
     return nullptr;
 }
 
+// Восстанавливает двусвязный список из чисел в том порядке, в котором они записаны в файле.
 Node* loadFromFile(const char* fileName)
 {
     ifstream f(fileName);
@@ -192,6 +199,7 @@ Node* loadFromFile(const char* fileName)
     return first;
 }
 
+// Возвращает количество элементов списка.
 int sizeOf(const Node* first)
 {
     int n = 0;
@@ -200,6 +208,7 @@ int sizeOf(const Node* first)
     return n;
 }
 
+// Возвращает номер первого совпадения с value (считая с 1) или 0, если совпадений нет.
 int findPosition(const Node* first, int value)
 {
     int pos = 1;
@@ -211,6 +220,7 @@ int findPosition(const Node* first, int value)
     return 0;
 }
 
+// Вставляет узел со значением value на позицию pos и при необходимости меняет начало списка.
 void insertOne(Node*& first, int pos, int value)
 {
     Node* prev = nullptr;
@@ -233,12 +243,14 @@ void insertOne(Node*& first, int pos, int value)
         prev->next = p;
 }
 
+// Удаляет k элементов подряд, каждый раз удаляя элемент на позиции pos.
 void deleteKElements(Node*& first, int pos, int k)
 {
     for (int i = 0; i < k; ++i)
         first = deleteByNum(first, pos);
 }
 
+// Сортирует значения списка вставками по возрастанию и показывает каждый шаг.
 void sortByInsertion(Node* first)
 {
     cout << "До сортировки: ";
@@ -269,6 +281,7 @@ void sortByInsertion(Node* first)
     }
 }
 
+// Показывает вставку, поиск, удаление, сортировку и восстановление списка из файла.
 void demonstrate(Node*& first)
 {
     int value, pos, key, k;
@@ -343,6 +356,7 @@ void demonstrate(Node*& first)
     printList(first);
 }
 
+// Создаёт двусвязный список, запускает демонстрацию и освобождает память.
 int main()
 {
     int n;
