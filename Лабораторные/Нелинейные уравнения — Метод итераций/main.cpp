@@ -5,17 +5,20 @@
 
 using namespace std;
 
+// Вычисляет значение функции, корень которой ищем.
 double F(double x) {
     return 0.25 * x * x * x + x - 1.2502;
 }
 
 // Приведение 0.25*x^3 + x - 1.2502 = 0 к виду x = phi(x) без параметра lambda:
 // x * (0.25 * x^2 + 1) = 1.2502  =>  x = 1.2502 / (0.25 * x^2 + 1).
+// Вычисляет следующее приближение по текущему x.
 double phi(double x) {
     return 1.2502 / (0.25 * x * x + 1.0);
 }
 
 // На [0, 2] выполнено max |phi'(x)| <= 0.4061 < 0.41 < 1.
+// Повторяет x = g(x), пока оценка ошибки превышает eps.
 double iterate(double (*g)(double), double x, double eps) {
     constexpr double q = 0.41;
     if (!g || !(x >= 0 && x <= 2) || !(eps > 0) || !isfinite(eps))
@@ -37,10 +40,12 @@ double iterate(double (*g)(double), double x, double eps) {
     throw runtime_error("Превышен лимит итераций.");
 }
 
+// Вычисляет производную F для метода Ньютона.
 double derivative(double x) {
     return 0.75 * x * x + 1;
 }
 
+// Уточняет корень по формуле Ньютона x − f(x) / f′(x).
 double newton(double (*f)(double), double (*df)(double),
               double x, double eps) {
     if (!f || !df || !(eps > 0) || !isfinite(eps))
@@ -62,6 +67,7 @@ double newton(double (*f)(double), double (*df)(double),
     throw runtime_error("Ньютон не сошёлся за 100 шагов.");
 }
 
+// Делит отрезок пополам и оставляет половину с корнем.
 double bisect(double (*f)(double), double a, double b, double eps) {
     if (!f || !(a < b) || !(eps > 0) || !isfinite(eps))
         throw invalid_argument("Проверьте отрезок и точность.");
@@ -96,6 +102,7 @@ double bisect(double (*f)(double), double a, double b, double eps) {
     return a + (b - a) / 2;
 }
 
+// Выводит найденный корень и значение F в этой точке.
 void report(double x) {
     cout << "x = " << x << "   F(x) = " << F(x)
          << "   |x - 1.0001| = " << abs(x - 1.0001)
@@ -103,6 +110,7 @@ void report(double x) {
          << x << setprecision(10) << "\n\n";
 }
 
+// Запускает три метода и выводит их результаты.
 int main() {
     constexpr double eps = 1e-6;
     cout << fixed << setprecision(10)
