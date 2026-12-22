@@ -9,6 +9,7 @@ struct Node
     Node* next;
 };
 
+// Помещает val на вершину стека.
 void push(Node*& top, int val)
 {
     Node* p = new Node{};
@@ -17,6 +18,7 @@ void push(Node*& top, int val)
     top = p;
 }
 
+// Снимает верхний элемент стека и записывает его в val. Если стек пуст, возвращает false.
 bool pop(Node*& top, int& val)
 {
     if (top == nullptr)
@@ -31,6 +33,7 @@ bool pop(Node*& top, int& val)
     return true;
 }
 
+// Создаёт стек из n чисел. Последнее введённое число оказывается на вершине.
 Node* makeStack(int n)
 {
     Node* top = nullptr;
@@ -46,6 +49,7 @@ Node* makeStack(int n)
     return top;
 }
 
+// Выводит элементы стека от вершины к основанию.
 void printStack(Node* top)
 {
     if (top == nullptr)
@@ -66,6 +70,7 @@ void printStack(Node* top)
     cout << endl;
 }
 
+// Удаляет элемент с номером pos от вершины, временно снимая элементы над ним.
 void deleteByNum(Node*& top, int pos)
 {
     Node* temp = nullptr;
@@ -85,6 +90,7 @@ void deleteByNum(Node*& top, int pos)
     }
 }
 
+// Вставляет в стек k чисел в порядке ввода, начиная с позиции pos.
 void addKElements(Node*& top, int pos, int k)
 {
     Node* temp = nullptr;
@@ -115,6 +121,7 @@ void addKElements(Node*& top, int pos, int k)
     }
 }
 
+// Записывает элементы стека в файл от вершины к основанию.
 void saveToFile(Node* top, const char* fileName)
 {
     ofstream f(fileName);
@@ -127,6 +134,7 @@ void saveToFile(Node* top, const char* fileName)
     f.close();
 }
 
+// Снимает все элементы с вершины стека и освобождает память узлов.
 void deleteStack(Node*& top)
 {
     int x = 0;
@@ -135,6 +143,7 @@ void deleteStack(Node*& top)
     }
 }
 
+// Восстанавливает стек через вспомогательный стек, сохраняя порядок из файла.
 Node* loadFromFile(const char* fileName)
 {
     ifstream f(fileName);
@@ -156,6 +165,7 @@ Node* loadFromFile(const char* fileName)
     return top;
 }
 
+// Возвращает количество элементов стека.
 int sizeOf(const Node* first)
 {
     int n = 0;
@@ -164,6 +174,7 @@ int sizeOf(const Node* first)
     return n;
 }
 
+// Возвращает номер первого совпадения с value (считая с 1) или 0, если совпадений нет.
 int findPosition(const Node* first, int value)
 {
     int pos = 1;
@@ -175,6 +186,7 @@ int findPosition(const Node* first, int value)
     return 0;
 }
 
+// Вставляет value на позицию pos от вершины с помощью временного стека.
 void insertOne(Node*& first, int pos, int value)
 {
     Node* temp = nullptr;
@@ -189,12 +201,14 @@ void insertOne(Node*& first, int pos, int value)
         push(first, x);
 }
 
+// Удаляет k элементов подряд, каждый раз удаляя элемент на позиции pos.
 void deleteKElements(Node*& first, int pos, int k)
 {
     for (int i = 0; i < k; ++i)
         deleteByNum(first, pos);
 }
 
+// Сортирует значения стека вставками по возрастанию и показывает каждый шаг.
 void sortByInsertion(Node* first)
 {
     cout << "До сортировки: ";
@@ -225,6 +239,7 @@ void sortByInsertion(Node* first)
     }
 }
 
+// Показывает вставку, поиск, удаление, сортировку и восстановление стека из файла.
 void demonstrate(Node*& first)
 {
     int value, pos, key, k;
@@ -299,6 +314,7 @@ void demonstrate(Node*& first)
     printStack(first);
 }
 
+// Создаёт стек, запускает демонстрацию и освобождает память.
 int main()
 {
     int n;
