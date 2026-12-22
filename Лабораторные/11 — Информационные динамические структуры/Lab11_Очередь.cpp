@@ -16,6 +16,7 @@ struct Queue
     int size;
 };
 
+// Задаёт пустую очередь, обнуляя размер и указатели на начало и конец.
 void initQueue(Queue& q)
 {
     q.front = nullptr;
@@ -23,6 +24,7 @@ void initQueue(Queue& q)
     q.size = 0;
 }
 
+// Добавляет val в конец очереди и увеличивает её размер.
 void push(Queue& q, int val)
 {
     Node* p = new Node{};
@@ -43,6 +45,7 @@ void push(Queue& q, int val)
     q.size++;
 }
 
+// Извлекает первый элемент очереди в val. Если очередь пуста, возвращает false.
 bool pop(Queue& q, int& val)
 {
     if (q.front == nullptr)
@@ -64,6 +67,7 @@ bool pop(Queue& q, int& val)
     return true;
 }
 
+// Заполняет очередь n числами в порядке ввода.
 void makeQueue(Queue& q, int n)
 {
     initQueue(q);
@@ -77,6 +81,7 @@ void makeQueue(Queue& q, int n)
     }
 }
 
+// Выводит элементы очереди от начала до конца.
 void printQueue(const Queue& q)
 {
     if (q.front == nullptr)
@@ -97,6 +102,7 @@ void printQueue(const Queue& q)
     cout << " <- Конец" << endl;
 }
 
+// Переносит элементы в конец очереди, пропуская элемент с номером pos.
 void deleteByNum(Queue& q, int pos)
 {
     int n = q.size;
@@ -112,6 +118,7 @@ void deleteByNum(Queue& q, int pos)
     }
 }
 
+// Вставляет в очередь k чисел в порядке ввода, начиная с позиции pos.
 void addKElements(Queue& q, int pos, int k)
 {
     int n = q.size;
@@ -137,6 +144,7 @@ void addKElements(Queue& q, int pos, int k)
     }
 }
 
+// Записывает элементы очереди в файл от начала до конца.
 void saveToFile(const Queue& q, const char* fileName)
 {
     ofstream f(fileName);
@@ -149,6 +157,7 @@ void saveToFile(const Queue& q, const char* fileName)
     f.close();
 }
 
+// Извлекает все элементы очереди и освобождает память узлов.
 void deleteQueue(Queue& q)
 {
     int x = 0;
@@ -157,6 +166,7 @@ void deleteQueue(Queue& q)
     }
 }
 
+// Восстанавливает очередь из чисел в том порядке, в котором они записаны в файле.
 void loadFromFile(Queue& q, const char* fileName)
 {
     initQueue(q);
@@ -171,6 +181,7 @@ void loadFromFile(Queue& q, const char* fileName)
     f.close();
 }
 
+// Возвращает номер первого совпадения с value (считая с 1) или 0, если совпадений нет.
 int findPosition(const Node* first, int value)
 {
     int pos = 1;
@@ -182,6 +193,7 @@ int findPosition(const Node* first, int value)
     return 0;
 }
 
+// Вставляет value на позицию pos, перемещая элементы из начала очереди в конец.
 void insertOne(Queue& q, int pos, int value)
 {
     int n = q.size;
@@ -199,12 +211,14 @@ void insertOne(Queue& q, int pos, int value)
     }
 }
 
+// Удаляет k элементов подряд, каждый раз удаляя элемент на позиции pos.
 void deleteKElements(Queue& q, int pos, int k)
 {
     for (int i = 0; i < k; ++i)
         deleteByNum(q, pos);
 }
 
+// Сортирует значения очереди вставками по возрастанию и показывает каждый шаг.
 void sortByInsertion(const Queue& q)
 {
     Node* first = q.front;
@@ -236,6 +250,7 @@ void sortByInsertion(const Queue& q)
     }
 }
 
+// Показывает вставку, поиск, удаление, сортировку и восстановление очереди из файла.
 void demonstrate(Queue& q)
 {
     int value, pos, key, k;
@@ -310,6 +325,7 @@ void demonstrate(Queue& q)
     printQueue(q);
 }
 
+// Создаёт очередь, запускает демонстрацию и освобождает память.
 int main()
 {
     int n;
