@@ -24,7 +24,7 @@ double iterate(double (*g)(double), double x, double eps) {
     if (!g || !(x >= 0 && x <= 2) || !(eps > 0) || !isfinite(eps))
         throw invalid_argument("Проверьте функцию, x0 и точность.");
 
-    cout << " n       x(n-1)           x(n)         |шаг|       оценка ошибки\n";
+    cout << " n       x(n-1)           phi(x(n-1))  |шаг|       оценка ошибки\n";
     for (int n = 1; n <= 100; ++n) {
         double next = g(x);
         if (!(next >= 0 && next <= 2))
@@ -67,6 +67,11 @@ double newton(double (*f)(double), double (*df)(double),
     throw runtime_error("Ньютон не сошёлся за 100 шагов.");
 }
 
+// Определяет выпуклость графика для выбора начальной точки.
+double secondDerivative(double x) {
+    return 1.5 * x;
+}
+
 // Делит отрезок пополам и оставляет половину с корнем.
 double bisect(double (*f)(double), double a, double b, double eps) {
     if (!f || !(a < b) || !(eps > 0) || !isfinite(eps))
@@ -76,7 +81,7 @@ double bisect(double (*f)(double), double a, double b, double eps) {
     if (fb == 0) return b;
     if ((fa < 0) == (fb < 0))
         throw invalid_argument("На концах одинаковые знаки.");
-    cout << " n       a              b              c            F(c)       Осталось\n";
+    cout << " n       a              b              c            F(c)       F(a)F(c)  Оставить  Отбросить\n";
     for (int n = 1; b - a >= eps; ++n) {
         double c = a + (b - a) / 2;
         if (c == a || c == b)
@@ -91,11 +96,11 @@ double bisect(double (*f)(double), double a, double b, double eps) {
         }
         if ((fa < 0) != (fc < 0)) {
             b = c;
-            cout << "  [a,c]\n";
+            cout << "    < 0     [a,c]     [c,b]\n";
         } else {
             a = c;
             fa = fc;
-            cout << "  [c,b]\n";
+            cout << "    > 0     [c,b]     [a,c]\n";
         }
     }
     cout << "Последний отрезок [" << a << ", " << b << "]\n";
@@ -119,7 +124,10 @@ int main() {
         cout << "1. Простые итерации\n";
         report(iterate(&phi, 0, eps));
         cout << "2. Метод Ньютона\n";
-        report(newton(&F, &derivative, 2, eps));
+        constexpr double x0 = 2;
+        cout << "F(x0) * F''(x0) = " << F(x0) * secondDerivative(x0)
+             << " > 0 при x0 = 2\n";
+        report(newton(&F, &derivative, x0, eps));
         cout << "3. Метод половинного деления\n";
         report(bisect(&F, 0, 2, eps));
     } catch (const exception& e) {
