@@ -14,6 +14,7 @@ struct Node
     Node* next;
 };
 
+// Создаёт односвязный список из n введённых чисел и возвращает указатель на первый узел.
 Node* makeList(int n)
 {
     Node* first = nullptr;
@@ -41,6 +42,7 @@ Node* makeList(int n)
     return first;
 }
 
+// Выводит элементы списка от первого узла до последнего.
 void printList(Node* first)
 {
     if (first == nullptr)
@@ -60,6 +62,7 @@ void printList(Node* first)
     cout << endl;
 }
 
+// Выводит значения и отмечает символом | конец отсортированной части.
 void printSortState(const Node* first, const Node* sortedEnd)
 {
     for (const Node* p = first; p != nullptr; p = p->next)
@@ -73,6 +76,7 @@ void printSortState(const Node* first, const Node* sortedEnd)
     cout << endl;
 }
 
+// Удаляет узел с номером pos и возвращает указатель на начало списка.
 Node* deleteByNum(Node* first, int pos)
 {
     if (first == nullptr || pos < 1)
@@ -102,6 +106,7 @@ Node* deleteByNum(Node* first, int pos)
     return first;
 }
 
+// Вставляет в односвязный список k чисел в порядке ввода, начиная с позиции pos.
 Node* addKElements(Node* first, int pos, int k)
 {
     if (k <= 0)
@@ -149,6 +154,7 @@ Node* addKElements(Node* first, int pos, int k)
     return first;
 }
 
+// Записывает элементы списка в файл от начала до конца.
 void saveToFile(Node* first, const char* fileName)
 {
     ofstream f(fileName);
@@ -161,6 +167,7 @@ void saveToFile(Node* first, const char* fileName)
     f.close();
 }
 
+// Освобождает память всех узлов списка и возвращает nullptr.
 Node* deleteList(Node* first)
 {
     while (first != nullptr)
@@ -172,6 +179,7 @@ Node* deleteList(Node* first)
     return nullptr;
 }
 
+// Восстанавливает односвязный список из чисел в том порядке, в котором они записаны в файле.
 Node* loadFromFile(const char* fileName)
 {
     ifstream f(fileName);
@@ -201,6 +209,7 @@ Node* loadFromFile(const char* fileName)
     return first;
 }
 
+// Возвращает количество элементов списка.
 int sizeOf(const Node* first)
 {
     int n = 0;
@@ -209,6 +218,7 @@ int sizeOf(const Node* first)
     return n;
 }
 
+// Возвращает номер первого совпадения с value (считая с 1) или 0, если совпадений нет.
 int findPosition(const Node* first, int value)
 {
     int pos = 1;
@@ -220,6 +230,7 @@ int findPosition(const Node* first, int value)
     return 0;
 }
 
+// Вставляет узел со значением value на позицию pos и при необходимости меняет начало списка.
 void insertOne(Node*& first, int pos, int value)
 {
     Node* prev = nullptr;
@@ -239,12 +250,14 @@ void insertOne(Node*& first, int pos, int value)
         prev->next = p;
 }
 
+// Удаляет k элементов подряд, каждый раз удаляя элемент на позиции pos.
 void deleteKElements(Node*& first, int pos, int k)
 {
     for (int i = 0; i < k; ++i)
         first = deleteByNum(first, pos);
 }
 
+// Сортирует значения списка вставками по возрастанию и показывает каждый шаг.
 void sortByInsertion(Node* first)
 {
     cout << "Сортировка односвязного списка по возрастанию:" << endl;
@@ -275,6 +288,7 @@ void sortByInsertion(Node* first)
     }
 }
 
+// Показывает вставку, поиск, удаление, сортировку и восстановление списка из файла.
 void demonstrate(Node*& first)
 {
     int value, pos, index, key, k;
@@ -372,6 +386,7 @@ void demonstrate(Node*& first)
     printList(first);
 }
 
+// Создаёт односвязный список, запускает демонстрацию и освобождает память.
 void run()
 {
     int n;
@@ -400,6 +415,7 @@ struct Node
     Node* next;
 };
 
+// Создаёт двусвязный список из n введённых чисел и возвращает указатель на первый узел.
 Node* makeList(int n)
 {
     Node* first = nullptr;
@@ -428,6 +444,7 @@ Node* makeList(int n)
     return first;
 }
 
+// Выводит элементы списка от первого узла до последнего.
 void printList(Node* first)
 {
     if (first == nullptr)
@@ -447,6 +464,7 @@ void printList(Node* first)
     cout << endl;
 }
 
+// Выводит значения и отмечает символом | конец отсортированной части.
 void printSortState(const Node* first, const Node* sortedEnd)
 {
     for (const Node* p = first; p != nullptr; p = p->next)
@@ -460,6 +478,7 @@ void printSortState(const Node* first, const Node* sortedEnd)
     cout << endl;
 }
 
+// Удаляет узел с номером pos и обновляет ссылки prev и next у соседей.
 Node* deleteByNum(Node* first, int pos)
 {
     if (first == nullptr || pos < 1)
@@ -486,6 +505,7 @@ Node* deleteByNum(Node* first, int pos)
     return first;
 }
 
+// Вставляет в двусвязный список k чисел в порядке ввода, начиная с позиции pos.
 Node* addKElements(Node* first, int pos, int k)
 {
     if (k <= 0)
@@ -541,6 +561,7 @@ Node* addKElements(Node* first, int pos, int k)
     return first;
 }
 
+// Записывает элементы списка в файл от начала до конца.
 void saveToFile(Node* first, const char* fileName)
 {
     ofstream f(fileName);
@@ -553,6 +574,7 @@ void saveToFile(Node* first, const char* fileName)
     f.close();
 }
 
+// Освобождает память всех узлов списка и возвращает nullptr.
 Node* deleteList(Node* first)
 {
     while (first != nullptr)
@@ -564,6 +586,7 @@ Node* deleteList(Node* first)
     return nullptr;
 }
 
+// Восстанавливает двусвязный список из чисел в том порядке, в котором они записаны в файле.
 Node* loadFromFile(const char* fileName)
 {
     ifstream f(fileName);
@@ -594,6 +617,7 @@ Node* loadFromFile(const char* fileName)
     return first;
 }
 
+// Возвращает количество элементов списка.
 int sizeOf(const Node* first)
 {
     int n = 0;
@@ -602,6 +626,7 @@ int sizeOf(const Node* first)
     return n;
 }
 
+// Возвращает номер первого совпадения с value (считая с 1) или 0, если совпадений нет.
 int findPosition(const Node* first, int value)
 {
     int pos = 1;
@@ -613,6 +638,7 @@ int findPosition(const Node* first, int value)
     return 0;
 }
 
+// Вставляет узел со значением value на позицию pos и при необходимости меняет начало списка.
 void insertOne(Node*& first, int pos, int value)
 {
     Node* prev = nullptr;
@@ -635,12 +661,14 @@ void insertOne(Node*& first, int pos, int value)
         prev->next = p;
 }
 
+// Удаляет k элементов подряд, каждый раз удаляя элемент на позиции pos.
 void deleteKElements(Node*& first, int pos, int k)
 {
     for (int i = 0; i < k; ++i)
         first = deleteByNum(first, pos);
 }
 
+// Сортирует значения списка вставками по возрастанию и показывает каждый шаг.
 void sortByInsertion(Node* first)
 {
     cout << "Сортировка двусвязного списка по возрастанию:" << endl;
@@ -671,6 +699,7 @@ void sortByInsertion(Node* first)
     }
 }
 
+// Показывает вставку, поиск, удаление, сортировку и восстановление списка из файла.
 void demonstrate(Node*& first)
 {
     int value, pos, index, key, k;
@@ -768,6 +797,7 @@ void demonstrate(Node*& first)
     printList(first);
 }
 
+// Создаёт двусвязный список, запускает демонстрацию и освобождает память.
 void run()
 {
     int n;
@@ -795,6 +825,7 @@ struct Node
     Node* next;
 };
 
+// Помещает val на вершину стека.
 void push(Node*& top, int val)
 {
     Node* p = new Node{};
@@ -803,6 +834,7 @@ void push(Node*& top, int val)
     top = p;
 }
 
+// Снимает верхний элемент стека и записывает его в val. Если стек пуст, возвращает false.
 bool pop(Node*& top, int& val)
 {
     if (top == nullptr)
@@ -815,6 +847,7 @@ bool pop(Node*& top, int& val)
     return true;
 }
 
+// Создаёт стек из n чисел. Последнее введённое число оказывается на вершине.
 Node* makeStack(int n)
 {
     Node* top = nullptr;
@@ -830,6 +863,7 @@ Node* makeStack(int n)
     return top;
 }
 
+// Выводит элементы стека от вершины к основанию.
 void printStack(Node* top)
 {
     if (top == nullptr)
@@ -849,6 +883,7 @@ void printStack(Node* top)
     cout << endl;
 }
 
+// Выводит значения и отмечает символом | конец отсортированной части.
 void printSortState(const Node* first, const Node* sortedEnd)
 {
     for (const Node* p = first; p != nullptr; p = p->next)
@@ -862,6 +897,7 @@ void printSortState(const Node* first, const Node* sortedEnd)
     cout << endl;
 }
 
+// Удаляет элемент с номером pos от вершины, временно снимая элементы над ним.
 void deleteByNum(Node*& top, int pos)
 {
     if (top == nullptr || pos < 1)
@@ -883,6 +919,7 @@ void deleteByNum(Node*& top, int pos)
     }
 }
 
+// Вставляет в стек k чисел в порядке ввода, начиная с позиции pos.
 void addKElements(Node*& top, int pos, int k)
 {
     if (k <= 0)
@@ -915,6 +952,7 @@ void addKElements(Node*& top, int pos, int k)
     }
 }
 
+// Записывает элементы стека в файл от вершины к основанию.
 void saveToFile(Node* top, const char* fileName)
 {
     ofstream f(fileName);
@@ -927,6 +965,7 @@ void saveToFile(Node* top, const char* fileName)
     f.close();
 }
 
+// Снимает все элементы с вершины стека и освобождает память узлов.
 void deleteStack(Node*& top)
 {
     int x = 0;
@@ -935,6 +974,7 @@ void deleteStack(Node*& top)
     }
 }
 
+// Восстанавливает стек через вспомогательный стек, сохраняя порядок из файла.
 Node* loadFromFile(const char* fileName)
 {
     ifstream f(fileName);
@@ -956,6 +996,7 @@ Node* loadFromFile(const char* fileName)
     return top;
 }
 
+// Возвращает количество элементов стека.
 int sizeOf(const Node* first)
 {
     int n = 0;
@@ -964,6 +1005,7 @@ int sizeOf(const Node* first)
     return n;
 }
 
+// Возвращает номер первого совпадения с value (считая с 1) или 0, если совпадений нет.
 int findPosition(const Node* first, int value)
 {
     int pos = 1;
@@ -975,6 +1017,7 @@ int findPosition(const Node* first, int value)
     return 0;
 }
 
+// Вставляет value на позицию pos от вершины с помощью временного стека.
 void insertOne(Node*& first, int pos, int value)
 {
     Node* temp = nullptr;
@@ -988,12 +1031,14 @@ void insertOne(Node*& first, int pos, int value)
         push(first, x);
 }
 
+// Удаляет k элементов подряд, каждый раз удаляя элемент на позиции pos.
 void deleteKElements(Node*& first, int pos, int k)
 {
     for (int i = 0; i < k; ++i)
         deleteByNum(first, pos);
 }
 
+// Сортирует значения стека вставками по возрастанию и показывает каждый шаг.
 void sortByInsertion(Node* first)
 {
     cout << "Сортировка стека по возрастанию:" << endl;
@@ -1024,6 +1069,7 @@ void sortByInsertion(Node* first)
     }
 }
 
+// Показывает вставку, поиск, удаление, сортировку и восстановление стека из файла.
 void demonstrate(Node*& first)
 {
     int value, pos, index, key, k;
@@ -1121,6 +1167,7 @@ void demonstrate(Node*& first)
     printStack(first);
 }
 
+// Создаёт стек, запускает демонстрацию и освобождает память.
 void run()
 {
     int n;
@@ -1155,6 +1202,7 @@ struct Queue
     int size;
 };
 
+// Задаёт пустую очередь, обнуляя размер и указатели на начало и конец.
 void initQueue(Queue& q)
 {
     q.front = nullptr;
@@ -1162,6 +1210,7 @@ void initQueue(Queue& q)
     q.size = 0;
 }
 
+// Добавляет val в конец очереди и увеличивает её размер.
 void push(Queue& q, int val)
 {
     Node* p = new Node{};
@@ -1182,6 +1231,7 @@ void push(Queue& q, int val)
     q.size++;
 }
 
+// Извлекает первый элемент очереди в val. Если очередь пуста, возвращает false.
 bool pop(Queue& q, int& val)
 {
     if (q.front == nullptr)
@@ -1199,6 +1249,7 @@ bool pop(Queue& q, int& val)
     return true;
 }
 
+// Заполняет очередь n числами в порядке ввода.
 void makeQueue(Queue& q, int n)
 {
     initQueue(q);
@@ -1212,6 +1263,7 @@ void makeQueue(Queue& q, int n)
     }
 }
 
+// Выводит элементы очереди от начала до конца.
 void printQueue(const Queue& q)
 {
     if (q.front == nullptr)
@@ -1231,6 +1283,7 @@ void printQueue(const Queue& q)
     cout << endl;
 }
 
+// Выводит значения и отмечает символом | конец отсортированной части.
 void printSortState(const Node* first, const Node* sortedEnd)
 {
     for (const Node* p = first; p != nullptr; p = p->next)
@@ -1244,6 +1297,7 @@ void printSortState(const Node* first, const Node* sortedEnd)
     cout << endl;
 }
 
+// Переносит элементы в конец очереди, пропуская элемент с номером pos.
 void deleteByNum(Queue& q, int pos)
 {
     int n = q.size;
@@ -1257,6 +1311,7 @@ void deleteByNum(Queue& q, int pos)
     }
 }
 
+// Вставляет в очередь k чисел в порядке ввода, начиная с позиции pos.
 void addKElements(Queue& q, int pos, int k)
 {
     if (k <= 0)
@@ -1290,6 +1345,7 @@ void addKElements(Queue& q, int pos, int k)
     }
 }
 
+// Записывает элементы очереди в файл от начала до конца.
 void saveToFile(const Queue& q, const char* fileName)
 {
     ofstream f(fileName);
@@ -1302,6 +1358,7 @@ void saveToFile(const Queue& q, const char* fileName)
     f.close();
 }
 
+// Извлекает все элементы очереди и освобождает память узлов.
 void deleteQueue(Queue& q)
 {
     int x = 0;
@@ -1310,6 +1367,7 @@ void deleteQueue(Queue& q)
     }
 }
 
+// Восстанавливает очередь из чисел в том порядке, в котором они записаны в файле.
 void loadFromFile(Queue& q, const char* fileName)
 {
     initQueue(q);
@@ -1324,6 +1382,7 @@ void loadFromFile(Queue& q, const char* fileName)
     f.close();
 }
 
+// Возвращает номер первого совпадения с value (считая с 1) или 0, если совпадений нет.
 int findPosition(const Node* first, int value)
 {
     int pos = 1;
@@ -1335,6 +1394,7 @@ int findPosition(const Node* first, int value)
     return 0;
 }
 
+// Вставляет value на позицию pos, перемещая элементы из начала очереди в конец.
 void insertOne(Queue& q, int pos, int value)
 {
     int n = q.size;
@@ -1352,12 +1412,14 @@ void insertOne(Queue& q, int pos, int value)
     }
 }
 
+// Удаляет k элементов подряд, каждый раз удаляя элемент на позиции pos.
 void deleteKElements(Queue& q, int pos, int k)
 {
     for (int i = 0; i < k; ++i)
         deleteByNum(q, pos);
 }
 
+// Сортирует значения очереди вставками по возрастанию и показывает каждый шаг.
 void sortByInsertion(const Queue& q)
 {
     Node* first = q.front;
@@ -1389,6 +1451,7 @@ void sortByInsertion(const Queue& q)
     }
 }
 
+// Показывает вставку, поиск, удаление, сортировку и восстановление очереди из файла.
 void demonstrate(Queue& q)
 {
     int value, pos, index, key, k;
@@ -1486,6 +1549,7 @@ void demonstrate(Queue& q)
     printQueue(q);
 }
 
+// Создаёт очередь, запускает демонстрацию и освобождает память.
 void run()
 {
     int n;
@@ -1506,6 +1570,7 @@ void run()
 // ============================================================================
 // Главное меню
 // ============================================================================
+// Выводит меню и запускает работу с выбранной структурой до выхода из программы.
 int main()
 {
     int choice = 0;
